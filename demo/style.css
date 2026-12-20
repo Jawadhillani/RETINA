@@ -1,0 +1,84 @@
+@font-face{font-family:DM;src:url(type0.ttf)}@font-face{font-family:DM;src:url(type2.ttf);font-weight:600}@font-face{font-family:DM;src:url(type3.ttf);font-weight:700}
+*{box-sizing:border-box}
+html{--ink:#191a18;--paper:#f3f1e9;--orange:#f34718;--rule:#bbbcb4;--mono:11px/1.5 Menlo,monospace;background:var(--paper);color:var(--ink)}
+body{margin:auto;width:min(92%,1450px);font:16px/1.5 DM,sans-serif}
+header,.by,.top,h1,.bar,.tabs,.tabs button,.playbar,.transport,.zlabel,label{display:flex;align-items:center}
+header{height:64px;border-bottom:1px solid;gap:26px;font-size:14px}
+header span,.stamp,.scene b,small,.note,output,.zlabel span{font:var(--mono);letter-spacing:.065em;text-transform:uppercase}
+a{color:inherit;text-underline-offset:4px}header a{text-decoration:none}a:hover,button:hover{color:#bb3209}
+.by{font-weight:700;letter-spacing:-.05em;gap:10px;font-size:18px;margin-right:auto}
+.by svg{width:34px;fill:currentColor}
+.top{padding:30px 0 31px;gap:3vw}
+h1,h2,p{margin:0}h1{font-size:clamp(72px,8.2vw,128px);line-height:.86;letter-spacing:-.085em;gap:.14em}
+h1 svg{color:var(--orange);width:.84em;height:.84em}
+.top p{font-size:clamp(20px,2.1vw,36px);line-height:1.04;letter-spacing:-.055em}
+.stamp{text-align:right;margin-left:auto;line-height:1.8}
+.bar{gap:26px;font-size:14px}
+.options{border-top:1px solid var(--rule)}
+button,select{font:600 14px DM,sans-serif;cursor:pointer;background:transparent;color:inherit;padding:0;border:0;border-radius:0}
+label{gap:10px;font-size:13px;color:#595b55}
+select{color:var(--ink);padding:8px 0}
+.tabs{margin-right:auto;gap:26px}
+.tabs button{gap:8px;padding:15px 0;border-bottom:4px solid transparent;color:#656660}
+.tabs [aria-pressed=true]{border-color:var(--orange);color:var(--ink)}
+.tabs svg{width:20px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linejoin:round}
+.tabs [aria-pressed=true] svg{stroke:var(--orange)}
+.scene,.diff,.strip{position:relative;isolation:isolate}canvas{width:100%;display:block}
+.scene{overflow:hidden;background:#222}
+#rec,.diff canvas+canvas,input[type=range]{position:absolute;inset:0}
+.scene b{position:absolute;top:15px;left:16px;background:#151513df;padding:5px 10px;color:white}
+.scene #mode{left:auto;right:16px}
+#box{position:absolute;transform:translate(-50%,-50%);border:2px solid #ff5126;box-shadow:0 0 0 1px #fff9}
+#split{position:absolute;inset:0 auto 0 34%;width:2px;background:white;box-shadow:0 0 5px #0007}
+#split:before{content:'◀ ▶';font-size:11px;color:black;position:absolute;top:50%;transform:translate(-50%,-50%);background:white;white-space:nowrap;padding:9px 7px}
+input[type=range]{opacity:0;width:100%;height:100%;cursor:ew-resize;margin:0}
+.scene:focus-within,.strip:focus-within{outline:2px solid var(--orange)}
+.playbar{background:var(--ink);color:white;gap:22px;padding:15px 20px}
+.transport{gap:14px}.transport button{color:white;font-size:12px;padding:9px 2px}
+.transport button:hover{color:#ff734b}#play{min-width:57px;font-size:14px}
+.legend{display:grid;font:10px/16px Menlo,monospace;color:#e5e3db}
+.strip{flex:1;padding:6px 0}
+#cells{display:grid;gap:4px}
+#cells div{display:flex;gap:2px}
+#cells i{background:#444540;flex:1;height:12px}
+#cells .on{background:#e8e4d7}
+#cells div+div .on{background:#ff6132}
+#cursor{position:absolute;inset:0 auto 0 0;border-left:2px solid white;box-shadow:0 0 3px #0008}
+#cursor:before{content:'';position:absolute;left:-5px;border:4px solid transparent;border-top-color:white}
+output{white-space:nowrap;font-size:13px}
+.note{padding:11px 0;gap:18px;border-bottom:1px solid var(--rule)}
+.key{margin-left:auto;color:#585953}#jump{font-size:13px;border-bottom:1px solid}
+.cap{justify-content:space-between;margin:30px 0 13px}
+h2{font-size:clamp(32px,3vw,52px);line-height:1.12;letter-spacing:-.06em;font-weight:600}
+.zoom{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.zoom>div{display:flex;flex-direction:column-reverse}
+.zoom canvas{image-rendering:pixelated}
+.zlabel{justify-content:space-between;font-size:15px;padding:10px 0;gap:4px;border-bottom:1px solid var(--rule)}
+.zlabel span:before{content:'× ';color:#b03110}.zlabel .hit:before{content:'● ';color:#227153}
+.diff{filter:brightness(3)}.diff canvas+canvas{mix-blend-mode:difference}
+#evidence{margin:80px 0 48px;border-top:2px solid;padding-top:24px}
+#evidence h2{margin:22px 0 12px}
+#evidence p{max-width:760px;margin:12px 0}
+#finding{font-size:21px;letter-spacing:-.03em}
+#evidence .bar{padding:16px 0;flex-wrap:wrap}#evidence label{margin-right:auto}
+.scroll{overflow:auto}table{width:100%;text-align:right;border-collapse:collapse;white-space:nowrap;font-variant-numeric:tabular-nums}
+th,td{border-bottom:1px solid var(--rule);padding:16px 10px}th{font-size:13px}
+th:first-child,td:first-child{text-align:left}tbody tr:last-child{background:#e3e1d8;font-weight:600}
+summary{cursor:pointer;font-weight:600}details{margin-top:32px}footer{border-top:1px solid var(--rule);padding:26px 0 48px;font-size:13px}
+@media(max-width:940px){.stamp,.key{display:none}.note{justify-content:space-between}.bar,.tabs{gap:14px}.options label{font-size:0;gap:0}}
+@media(max-width:690px){
+body{width:93%}header{height:53px;font-size:13px}header span{display:none}.by{font-size:16px}.by svg{width:28px}
+.top{padding:24px 0;gap:4vw}h1{font-size:12vw}.top p{font-size:3.52vw}
+.options{flex-wrap:wrap;justify-content:space-between;gap:2px}
+.tabs{width:100%;justify-content:space-around;border-bottom:1px solid var(--rule)}
+.tabs button{padding:11px 0;font-size:13px}
+.options label{font-size:11px;gap:4px}select{font-size:12px}
+.scene b{top:5px;left:5px;font-size:8px;padding:2px 6px}.scene #mode{right:5px}
+#split:before{padding:4px;font-size:8px}#box{border-width:1px}
+.playbar{display:grid;grid-template-columns:auto 1fr;gap:4px 10px;padding:8px 12px}
+.transport{grid-row:2}.legend{font-size:9px}output{justify-self:end}
+.note{font-size:9px;gap:2px}#jump{font-size:11px}.cap{margin:20px 0 12px}
+.zoom{grid-template-columns:1fr 1fr;gap:12px}.zlabel{font-size:12px;padding:6px 0}.zlabel span{font-size:9px}
+#evidence{margin-top:44px}#evidence label{width:100%}#evidence .bar{font-size:12px}#finding{font-size:17px}
+}
+@media(max-width:370px){.options label{font-size:0}.zlabel{font-size:11px}.note{flex-wrap:wrap}}

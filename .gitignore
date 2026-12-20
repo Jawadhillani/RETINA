@@ -1,0 +1,13 @@
+data/
+__pycache__/
+.venv/
+.DS_Store
+*.log
+/check*.png
+/t*.png
+/*.jpg
+!/preview.jpg
+/check.py
+/inspect_frames.py
+/tracks.py
+/view.py

@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RETINA · Driving video reconstruction | Jawad Hillani</title>
+<link rel="stylesheet" href="style.css"></head>
+<body>
+<header><a class="by" href="https://jawadhillani.github.io/"><svg viewBox="0 0 42 32" aria-hidden="true"><path d="M1 0h17v21c0 15-17 14-17 0h6c0 6 5 6 5 0V6H1zM21 0h6v13h8V0h6v32h-6V19h-8v13h-6z"/></svg> Jawad Hillani</a><span>Visual studies &nbsp; / &nbsp; Nº 05</span><a href="#evidence">Measurements ↓</a></header>
+<main><div class="top">
+<h1><svg viewBox="0 0 100 100" aria-hidden="true"><defs><pattern id="scan" width="100" height="6" patternUnits="userSpaceOnUse"><path d="M0 0H100V4H0Z" fill="currentColor"/></pattern></defs><circle cx="50" cy="50" r="49" fill="url(#scan)"/><circle cx="50" cy="50" r="32" fill="#f3f1e9"/><circle cx="50" cy="50" r="27" fill="currentColor"/><circle cx="59" cy="40" r="7" fill="#f3f1e9"/></svg>RETINA</h1>
+<p>Road details after<br>video compression</p>
+<div class="stamp">KITTI &nbsp; / &nbsp; 10 Hz<br>768 × 232 &nbsp; / &nbsp; Seed 07</div></div>
+<section class="workspace" aria-label="Video comparison">
+<div class="bar options">
+<div class="tabs"><button data-drive="5" aria-pressed="true"><svg viewBox="0 0 24 24"><path d="M12 2 23 22H1zM12 10v7m-3-4h6"/></svg>Warning sign</button><button data-drive="1" aria-pressed="false"><svg viewBox="0 0 24 24"><rect x="7" y="1" width="10" height="22" rx="3"/><path d="M11 6h2m-2 6h2m-2 6h2"/></svg>Signal lamp</button></div>
+<select hidden id="target" aria-label="Target"><option value="5">Warning sign</option><option value="1">Signal lamp</option></select>
+<label>Latent reduction <select id="rate"><option value="6">16×</option><option value="12">8×</option></select></label>
+<label>Right view <select id="loss"><option value="detail">Detail-weighted</option><option value="standard">Standard</option></select></label></div>
+<div class="scene">
+<canvas width="768" height="232" id="src"></canvas><canvas width="768" height="232" id="rec"></canvas>
+<b>Source</b><b id="mode">Detail-weighted</b><div id="box"></div><div id="split"></div>
+<input aria-label="Move comparison divider" type="range" id="wipe" value="34" min="0" max="100">
+</div>
+<div class="playbar">
+<div class="transport"><button id="prev" aria-label="Previous frame">❮</button><button id="play">▶ Play</button><button id="next" aria-label="Next frame">❯</button></div>
+<div class="legend"><span>Standard</span><span>Detail</span></div>
+<div class="strip"><div id="cells"></div><div id="cursor"></div><input aria-label="Frame" id="time" type="range" min="8" max="47" value="36"></div>
+<output id="frame"></output></div>
+<div class="bar note"><span id="state"></span><span class="key">Colored marks show probe hits</span><button id="jump">Next disagreement ↗</button></div>
+<div class="bar cap"><h2>Target crops</h2><label>Height <select id="zoom"><option value="52">52 px</option><option value="32">32 px</option><option value="80">80 px</option></select></label></div>
+<div class="zoom">
+<div><div class="zlabel">Source <span></span></div><canvas></canvas></div>
+<div><div class="zlabel">Standard <span></span></div><canvas></canvas></div>
+<div><div class="zlabel">Detail-weighted <span></span></div><canvas></canvas></div>
+<div><div class="zlabel">Error × 3</div><div class="diff"><canvas></canvas><canvas></canvas></div></div>
+</div>
+</section>
+<section id="evidence"><small>Measurements &nbsp; / &nbsp; All models</small><h2 id="heading"></h2>
+<p id="finding"></p>
+<div class="bar"><label>Training seed <select id="seed"><option value="all">Mean of three</option><option>7</option><option>23</option><option>41</option></select></label><a href="scores.csv" download>Joint models ↓</a><a href="control.csv" download>Control ↓</a><a href="frames.csv" download>Frame data ↓</a></div>
+<div class="scroll"><table><thead><tr><th>Encoder</th><th>PSNR ↑</th><th>Target PSNR ↑</th><th>Temporal error ↓</th><th>Located ↑</th></tr></thead><tbody></tbody></table></div>
+<p id="reference"></p>
+<details open><summary>How to read this experiment</summary>
+<p>The joint model maps two consecutive 4 × 4 RGB patches to 6 or 12 numbers. Detail weighting emphasizes color saturation and edges during training. The framewise control encodes each frame separately at the same latent size per pixel, with fewer parameters. Latent reduction counts scalar values. Actual bitrate was not measured.</p>
+<p>PSNR is measured in dB across all pixels or only the tracked square. Temporal error measures the mean absolute error in frame differences on a 0–255 scale. The sign probe searches for a red triangle and the lamp probe searches for a warm color peak. A hit falls within one third of the target width. The error image compares the right view with the source.</p>
+<p>Four training drives, two held-out drives, one track per test drive. The probes know a fixed search region and always return one location. There are no negative clips. These scores cannot estimate general detection accuracy, signal state or driving safety. Repeated frames are correlated. The replay shows seed 7 only.</p>
+</details></section></main>
+<footer><a href="https://github.com/Jawadhillani/RETINA">Code and protocol ↗</a> · Footage and derivatives · <a href="https://www.cvlibs.net/datasets/kitti/raw_data.php">KITTI</a> · A. Geiger, P. Lenz, C. Stiller and R. Urtasun, 2013 · Resized, cropped and reconstructed under <a href="https://creativecommons.org/licenses/by-nc-sa/3.0/">CC BY-NC-SA 3.0</a>.</footer>
+<script src="results.js"></script><script src="control.js"></script><script src="app.js"></script></body></html>
